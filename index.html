@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroByZ — Redesigned Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #050505;
+  --white: #f5f2ed;
+  --yellow: #e8ff00;
+  --red: #ff2d2d;
+  --gray: #1a1a1a;
+  --mid: #2a2a2a;
+  --muted: #666;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* ── ANNOUNCEMENT BAR ── */
+.ann {
+  background: var(--yellow); color: var(--black);
+  font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  text-align: center; padding: 9px;
+  display: flex; align-items: center; justify-content: center; gap: 32px;
+  overflow: hidden;
+}
+.ann-track {
+  display: flex; gap: 48px; animation: marquee 18s linear infinite; white-space: nowrap;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── NAVBAR ── */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 72px;
+  border-bottom: 1px solid #1c1c1c;
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,5,5,0.92); backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 4px; color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--yellow); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a.active { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-cart {
+  background: var(--yellow); color: var(--black);
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 2px; cursor: pointer;
+  transition: opacity 0.2s;
+}
+.nav-cart:hover { opacity: 0.85; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 92vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  background: var(--black);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 60px; position: relative; z-index: 2;
+}
+.hero-tag {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--yellow); }
+.hero-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 8vw, 130px);
+  line-height: 0.9; letter-spacing: 3px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-h1 .line2 { color: var(--yellow); display: block; }
+.hero-h1 .line3 { color: var(--muted); font-size: 55%; display: block; letter-spacing: 8px; margin-top: 8px; }
+.hero-sub {
+  font-size: 14px; color: #888; line-height: 1.7; max-width: 380px;
+  margin: 28px 0 40px; animation: fadeUp 0.8s 0.15s ease both;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+.btn-primary {
+  background: var(--yellow); color: var(--black);
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px; border-radius: 2px; cursor: pointer; border: none;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+.btn-ghost {
+  background: transparent; color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px; border-radius: 2px; cursor: pointer;
+  border: 1px solid #333; transition: border-color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--white); }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px;
+  padding-top: 40px; border-top: 1px solid #1c1c1c;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+.stat-item .sv { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--yellow); }
+.stat-item .sl { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+.hero-right {
+  background: var(--gray);
+  position: relative; overflow: hidden;
+}
+.hero-img-bg {
+  width: 100%; height: 100%;
+  background:
+    linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hero-product-card {
+  position: absolute; bottom: 40px; left: 40px;
+  background: rgba(5,5,5,0.85); backdrop-filter: blur(10px);
+  border: 1px solid #2a2a2a; border-radius: 8px; padding: 16px 20px;
+  min-width: 200px;
+}
+.hpc-tag { font-size: 10px; letter-spacing: 2px; color: var(--yellow); text-transform: uppercase; margin-bottom: 6px; }
+.hpc-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.hpc-price { font-size: 13px; color: var(--muted); }
+.hero-img-placeholder {
+  width: 100%; height: 100%; min-height: 500px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+}
+.big-z {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 280px; color: rgba(232,255,0,0.04);
+  line-height: 1; letter-spacing: -10px;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; user-select: none;
+}
+.placeholder-img {
+  width: 240px; height: 320px;
+  background: linear-gradient(160deg, #222 0%, #111 100%);
+  border-radius: 6px; position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #2a2a2a;
+}
+.placeholder-img span {
+  font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+  letter-spacing: 3px; color: #333; text-align: center; line-height: 1.5;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  display: flex; align-items: center; justify-content: center; gap: 0;
+  border-top: 1px solid #1c1c1c; border-bottom: 1px solid #1c1c1c;
+  overflow: hidden;
+}
+.trust-item {
+  flex: 1; padding: 20px 24px; text-align: center;
+  border-right: 1px solid #1c1c1c;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.trust-item:last-child { border-right: none; }
+.trust-icon { font-size: 18px; }
+.trust-text { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #777; }
+
+/* ── SECTION TITLES ── */
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 0 32px;
+}
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; letter-spacing: 2px; line-height: 1;
+}
+.sec-title span { color: var(--yellow); }
+.sec-view { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid #333; padding-bottom: 2px; }
+
+/* ── PRODUCT GRID ── */
+.products { padding: 72px 40px; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.prod-card {
+  background: var(--gray); border-radius: 6px; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s;
+}
+.prod-card:hover { transform: translateY(-4px); }
+.prod-img {
+  aspect-ratio: 3/4; background: #222;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.prod-img-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #2a2a2a, #111);
+  display: flex; align-items: center; justify-content: center;
+}
+.prod-img-inner span { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; color: #333; text-align: center; padding: 12px; }
+.prod-badge {
+  position: absolute; top: 12px; left: 12px;
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 2px;
+}
+.badge-new { background: var(--yellow); color: var(--black); }
+.badge-sold { background: #333; color: #888; }
+.prod-info { padding: 14px 16px; }
+.prod-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.5px; }
+.prod-price { font-size: 13px; color: var(--muted); }
+.prod-price strong { color: var(--white); }
+.prod-sizes { font-size: 10px; color: #555; letter-spacing: 1px; margin-top: 6px; text-transform: uppercase; }
+
+/* ── BRAND STORY ── */
+.story {
+  padding: 100px 40px;
+  background: #0a0a0a;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  border-top: 1px solid #1c1c1c;
+}
+.story-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+}
+.story-label::before { content: ''; width: 24px; height: 1px; background: var(--yellow); }
+.story-h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 5vw, 80px); line-height: 0.95; letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.story-text { font-size: 15px; color: #888; line-height: 1.8; margin-bottom: 36px; }
+.story-visual {
+  background: var(--gray); border-radius: 8px; aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.story-big { font-family: 'Bebas Neue', sans-serif; font-size: 200px; color: rgba(232,255,0,0.05); line-height: 1; pointer-events: none; }
+.story-tag {
+  position: absolute; bottom: 24px; right: 24px;
+  background: var(--yellow); color: var(--black);
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 2px;
+}
+
+/* ── FEATURED DROP BANNER ── */
+.drop-banner {
+  margin: 0 40px; border-radius: 10px; overflow: hidden;
+  background: var(--yellow);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 48px 60px;
+  position: relative;
+}
+.drop-banner::before {
+  content: 'DROP';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 200px; color: rgba(0,0,0,0.06);
+  position: absolute; right: -20px; top: -40px; line-height: 1; pointer-events: none;
+}
+.drop-left .drop-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 8px; }
+.drop-left h3 { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--black); line-height: 0.95; letter-spacing: 2px; }
+.drop-left p { font-size: 14px; color: rgba(0,0,0,0.6); margin-top: 10px; }
+.btn-dark {
+  background: var(--black); color: var(--white);
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px; border-radius: 2px; cursor: pointer; border: none; position: relative; z-index: 2;
+  transition: background 0.2s;
+}
+.btn-dark:hover { background: #1a1a1a; }
+
+/* ── FEATURES ── */
+.features { padding: 80px 40px; border-top: 1px solid #1c1c1c; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1c1c1c; margin-top: 48px; }
+.feat {
+  background: var(--black); padding: 40px 32px;
+  transition: background 0.2s;
+}
+.feat:hover { background: #0d0d0d; }
+.feat-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: rgba(232,255,0,0.12);
+  line-height: 1; margin-bottom: 16px;
+}
+.feat h4 { font-size: 15px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.5px; }
+.feat p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: #080808; border-top: 1px solid #1c1c1c;
+  padding: 60px 40px 40px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.f-brand .fl { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; margin-bottom: 14px; }
+.f-brand .fl span { color: var(--yellow); }
+.f-brand p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 260px; }
+.f-col h5 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #555; margin-bottom: 16px; }
+.f-col a { display: block; font-size: 13px; color: #777; text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+.f-col a:hover { color: var(--white); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid #1c1c1c; font-size: 11px; color: #444; letter-spacing: 1px; }
+.footer-bottom span { color: var(--yellow); }
+
+/* REDESIGN LABEL */
+.redesign-label {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--yellow); color: var(--black);
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 4px; z-index: 999;
+  box-shadow: 0 4px 20px rgba(232,255,0,0.3);
+}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:60px 24px;}
+  .product-grid{grid-template-columns:repeat(2,1fr);}
+  .story{grid-template-columns:1fr;gap:40px;padding:60px 24px;}
+  .story-visual{display:none;}
+  .feat-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .drop-banner{padding:32px 24px;margin:0 16px;}
+  .products{padding:48px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="redesign-label">✦ Redesign Concept</div>
+
+<!-- ANNOUNCEMENT -->
+<div class="ann">
+  <div class="ann-track">
+    <span>FREE SHIPPING ON ALL ORDERS</span>
+    <span>✦</span>
+    <span>COD AVAILABLE ACROSS INDIA</span>
+    <span>✦</span>
+    <span>ORIGINAL ZEROBYZ ARTWORK</span>
+    <span>✦</span>
+    <span>NEW DROP — DON'T BE FOOLED COLLECTION</span>
+    <span>✦</span>
+    <span>FREE SHIPPING ON ALL ORDERS</span>
+    <span>✦</span>
+    <span>COD AVAILABLE ACROSS INDIA</span>
+    <span>✦</span>
+    <span>ORIGINAL ZEROBYZ ARTWORK</span>
+    <span>✦</span>
+    <span>NEW DROP — DON'T BE FOOLED COLLECTION</span>
+    <span>✦</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ZERO<span>BYZ</span></a>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Tees</a>
+    <a href="#">Pants</a>
+    <a href="#">Kurtas</a>
+    <a href="#">Our Story</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-cart">Cart (0)</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Ahmedabad Streetwear · Est. 2024</div>
+    <h1 class="hero-h1">
+      STARTED
+      <span class="line2">FROM<br>ZERO.</span>
+      <span class="line3">JUST LIKE ALL BIG THINGS DO</span>
+    </h1>
+    <p class="hero-sub">Clothes that mean something. Every design carries a message, a story, a secret. Look closely — you'll find it.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Shop the Drop</button>
+      <button class="btn-ghost">Our Story →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="sv">15+</div>
+        <div class="sl">Designs</div>
+      </div>
+      <div class="stat-item">
+        <div class="sv">100%</div>
+        <div class="sl">Original Art</div>
+      </div>
+      <div class="stat-item">
+        <div class="sv">COD</div>
+        <div class="sl">Available</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg">
+      <div class="big-z">Z</div>
+      <div class="hero-img-placeholder">
+        <div class="placeholder-img">
+          <span>PRODUCT<br>LIFESTYLE<br>PHOTO<br>HERE</span>
+        </div>
+      </div>
+      <div class="hero-product-card">
+        <div class="hpc-tag">New Drop</div>
+        <div class="hpc-name">DON'T BE FOOLED Tee</div>
+        <div class="hpc-price">Rs. 2,199 · Free Shipping</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🚚</span><span class="trust-text">Free Shipping</span></div>
+  <div class="trust-item"><span class="trust-icon">💵</span><span class="trust-text">COD Available</span></div>
+  <div class="trust-item"><span class="trust-icon">🎨</span><span class="trust-text">Original Artwork</span></div>
+  <div class="trust-item"><span class="trust-icon">↩️</span><span class="trust-text">Easy Returns</span></div>
+  <div class="trust-item"><span class="trust-icon">📦</span><span class="trust-text">Pan India Delivery</span></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="sec-head">
+    <div class="sec-title">LATEST <span>DROPS</span></div>
+    <a href="#" class="sec-view">View All →</a>
+  </div>
+  <div class="product-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>DON'T BE<br>FOOLED TEE</span></div>
+        <span class="prod-badge badge-new">New</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">DON'T BE FOOLED</div>
+        <div class="prod-price"><strong>Rs. 2,199</strong></div>
+        <div class="prod-sizes">S · M · L · XL · 2XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>NEVER BEEN<br>NORMAL TEE</span></div>
+        <span class="prod-badge badge-new">New</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">NEVER BEEN NORMAL</div>
+        <div class="prod-price"><strong>Rs. 2,199</strong></div>
+        <div class="prod-sizes">S · M · L · XL · 2XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>BAGGY BLACK<br>PANT</span></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">DON'T BE FOOLED PANT</div>
+        <div class="prod-price"><strong>Rs. 2,299</strong></div>
+        <div class="prod-sizes">S · M · L · XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>FREE HUG<br>WHITE TEE</span></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">FREE HUG</div>
+        <div class="prod-price"><strong>Rs. 1,850</strong></div>
+        <div class="prod-sizes">S · M · L · XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>MESSY KURTA<br>ORANGE</span></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">MESSY KURTA · ORANGE</div>
+        <div class="prod-price"><strong>Rs. 1,550</strong></div>
+        <div class="prod-sizes">S · M · L · XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>MESSY KURTA<br>BLUE</span></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">MESSY KURTA · BLUE</div>
+        <div class="prod-price"><strong>Rs. 1,550</strong></div>
+        <div class="prod-sizes">S · M · L · XL</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>ONLY PLAN Z<br>TEE</span></div>
+        <span class="prod-badge badge-sold">Sold Out</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">ONLY PLAN Z TEE</div>
+        <div class="prod-price" style="color:#555"><strong style="color:#555">Rs. 2,468</strong> · Sold Out</div>
+        <div class="prod-sizes" style="color:#3a9eff;cursor:pointer;">Notify me when back →</div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-img-inner"><span>FREEHUG<br>BLACK</span></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">FREEHUG · BLACK</div>
+        <div class="prod-price"><strong>Rs. 1,850</strong></div>
+        <div class="prod-sizes">S · M · L · XL</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DROP BANNER -->
+<div class="drop-banner">
+  <div class="drop-left">
+    <div class="drop-tag">Featured Collection</div>
+    <h3>DON'T BE<br>FOOLED</h3>
+    <p>Think before you believe. The internet lies. Stay real.</p>
+  </div>
+  <button class="btn-dark">Shop This Drop →</button>
+</div>
+
+<!-- BRAND STORY -->
+<section class="story">
+  <div>
+    <div class="story-label">Our Story</div>
+    <h2 class="story-h2">BORN<br>FROM<br>ZERO.</h2>
+    <p class="story-text">ZeroByZ started in Ahmedabad with nothing but an idea and a belief — that real things always start from zero. Every design we make carries a message, a meaning, a story hidden in plain sight. Look closely. You'll find something special in each one.</p>
+    <button class="btn-ghost" style="font-size:11px;padding:12px 28px">Read Our Full Story →</button>
+  </div>
+  <div class="story-visual">
+    <div class="story-big">Z</div>
+    <div class="story-tag">Ahmedabad · India</div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="features">
+  <div class="sec-head">
+    <div class="sec-title">WHY <span>ZEROBYZ</span></div>
+  </div>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-num">01</div>
+      <h4>Every Design Has a Story</h4>
+      <p>We don't make blank tees. Every piece carries a message — hidden details, bold statements, real meaning. Wear it and start a conversation.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">02</div>
+      <h4>Made for the Streets of India</h4>
+      <p>Designed in Ahmedabad. Built for the way you actually live — relaxed fits, quality fabric, styles that move with you from morning to midnight.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">03</div>
+      <h4>COD + Free Shipping Everywhere</h4>
+      <p>Pay when it arrives. We deliver pan-India with free shipping — because trust goes both ways. No risk. Just great clothes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="fl">ZERO<span>BYZ</span></div>
+      <p>A clothing brand from Ahmedabad that started from zero — just like all big things do. Every design has a meaning. Look closely.</p>
+    </div>
+    <div class="f-col">
+      <h5>Shop</h5>
+      <a href="#">All Products</a>
+      <a href="#">Tees</a>
+      <a href="#">Pants</a>
+      <a href="#">Kurtas</a>
+      <a href="#">New Arrivals</a>
+    </div>
+    <div class="f-col">
+      <h5>Help</h5>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Returns & Refunds</a>
+      <a href="#">Size Guide</a>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="f-col">
+      <h5>Brand</h5>
+      <a href="#">About Us</a>
+      <a href="#">Our Story</a>
+      <a href="#">Instagram</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ZEROBYZ</span>
+    <span style="color:#333">Made with ❤ in <span>Ahmedabad</span></span>
+    <span style="color:#333">Powered by Shopify</span>
+  </div>
+</footer>
+
+</body>
+</html>
